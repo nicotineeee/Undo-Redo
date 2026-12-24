@@ -10,7 +10,10 @@ public class CLI {
     }
 
     public void start() {
-        Scanner scanner = new Scanner(System.in);
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
+        
         System.out.println("SMART UNDO EDITOR (CLI)");
         System.out.println("Gõ HELP để xem hướng dẫn, EXIT để thoát.");
         while (true) {
