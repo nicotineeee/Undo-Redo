@@ -1,7 +1,5 @@
 package editor.ui;
 
-import java.io.PrintStream;
-import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class CLI {
@@ -12,12 +10,9 @@ public class CLI {
     }
 
     public void start() {
-        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
-        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
-        
+        Scanner scanner = new Scanner(System.in);
         System.out.println("SMART UNDO EDITOR (CLI)");
-        System.out.println("Gõ HELP để xem hướng dẫn, EXIT để thoát.");
+        System.out.println("Go HELP de xem huong dan, Exit de thoat.");
         while (true) {
             System.out.print("> ");
             if (!scanner.hasNextLine()) {
@@ -30,7 +25,7 @@ public class CLI {
             }
             CommandParser.ParsedCommand cmd = CommandParser.parse(line);
             if ("EXIT".equals(cmd.getType())) {
-                System.out.println("ĐÃ THOÁT CHƯƠNG TRÌNH.");
+                System.out.println("DA THOAT CHUONG TRINH.");
                 break;
             }
             try {
