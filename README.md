@@ -39,6 +39,7 @@ Trình soạn thảo văn bản dòng lệnh (Console/CLI) bằng Java, hỗ tr�
 
 Tổng cộng 30 file Java theo thiết kế (19 file ứng dụng, 8 file kiểm thử, 3 file benchmark):
 
+```text
 undo-redo/
 ├── .idea/
 │   ├── .gitignore
@@ -114,6 +115,7 @@ undo-redo/
         ├── ServiceTests.java
         ├── StackTests.java
         └── TestUtil.java
+```
 
 ## 4. Hướng dẫn biên dịch và chạy
 
