@@ -1,0 +1,35 @@
+EMPTY
+EMPTY
+OK
+OK
+OK
+OK
+1: Dong 1
+2: Dong chen giua
+3: Dong 2
+4: Dong 3
+CURSOR 4: Dong 3
+ERROR Already at last line
+OK
+CURSOR 3: Dong 2
+OK
+CURSOR 1: Dong 1
+ERROR Already at first line
+OK
+CURSOR 2: Dong chen giua
+ERROR Invalid line index
+OK
+1: Dong 1
+2: Dong 2 da sua
+3: Dong 2
+4: Dong 3
+CURSOR 2: Dong 2 da sua
+OK
+1: Dong 1
+2: Dong 2
+3: Dong 3
+CURSOR 2: Dong 2
+OK
+1: Dong 1
+2: Dong 2
+CURSOR 2: Dong 2

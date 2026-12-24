@@ -1,0 +1,42 @@
+NOT FOUND
+OK
+OK
+OK
+OK
+OK
+FOUND 2:
+Line 2, Col 0
+Line 2, Col 15
+FOUND 1:
+Line 1, Col 0
+FOUND 2:
+Line 3, Col 0
+Line 3, Col 2
+NOT FOUND
+NOT FOUND
+OK Replaced in 1 line(s)
+1: Hello world
+2: hi Java and hi world
+3: aaaa ababa
+4: Xin chao Viet Nam
+CURSOR 2: hi Java and hi world
+OK Replaced in 2 line(s)
+1: Hello Java
+2: hi Java and hi Java
+3: aaaa ababa
+4: Xin chao Viet Nam
+OK
+1: Hello world
+2: hi Java and hi world
+3: aaaa ababa
+4: Xin chao Viet Nam
+OK
+1: Hello Java
+2: hi Java and hi Java
+3: aaaa ababa
+4: Xin chao Viet Nam
+OK Replaced in 1 line(s)
+1: Hello Java
+2: hi Java and hi Java
+3: aaaaaaaa aabaabaa
+4: Xin chao Viet Nam

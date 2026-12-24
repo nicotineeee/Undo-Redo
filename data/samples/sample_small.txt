@@ -1,0 +1,14 @@
+Xin chào! Đây là tệp văn bản mẫu của dự án undo-redo.
+Trình soạn thảo dòng lệnh hỗ trợ Undo và Redo bằng Java.
+
+Tiếng Việt chuẩn UTF-8: ă â ê ô ơ ư đ — À Á Ả Ã Ạ.
+Kiểm tra phân biệt hoa thường: Java, java, JAVA.
+Kiểm tra khớp không chồng lấn: aaaa và ababa.
+
+Danh sách công việc cần làm:
+TODO: Kiểm tra danh sách liên kết kép LineList.
+TODO: Kiểm tra ngăn xếp lịch sử LinkedStack.
+TODO: Chạy toàn bộ bộ kiểm thử RunAllTests.
+
+Thông số hệ thống: JDK 17+ | Giới hạn lịch sử: 1048576 bytes.
+Dòng cuối cùng của tệp mẫu sample_small.txt.

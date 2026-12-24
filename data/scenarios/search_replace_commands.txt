@@ -1,0 +1,22 @@
+FIND hello
+INSERT AFTER Hello world
+INSERT AFTER hello Java and hello world
+INSERT AFTER aaaa ababa
+INSERT AFTER Xin chao Viet Nam
+GOTO 2
+FIND hello
+FIND Hello
+FIND aa
+FIND xyz
+REPLACE xyz | abc
+REPLACE hello | hi
+SHOW
+CURSOR
+REPLACE world | Java
+SHOW
+UNDO
+SHOW
+REDO
+SHOW
+REPLACE a | aa
+SHOW

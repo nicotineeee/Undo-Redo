@@ -1,0 +1,34 @@
+ERROR Invalid history limit
+OK
+OK
+OK
+OK
+UNDO 3 REDO 0 BYTES 154
+OK
+UNDO 3 REDO 0 BYTES 156
+OK
+OK
+OK
+ERROR Nothing to undo
+1: a
+UNDO 0 REDO 3 BYTES 156
+OK
+OK
+UNDO 2 REDO 0 BYTES 104
+OK
+OK
+OK
+OK Replaced in 2 line(s)
+UNDO 2 REDO 0 BYTES 240
+OK
+OK
+UNDO 2 REDO 0 BYTES 114
+OK
+OK
+ERROR Nothing to undo
+1: z
+2: x1
+3: x2
+OK
+OK
+UNDO 1 REDO 0 BYTES 56

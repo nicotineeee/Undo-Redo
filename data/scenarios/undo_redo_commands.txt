@@ -1,0 +1,50 @@
+ERROR Nothing to undo
+ERROR Nothing to redo
+OK
+OK
+OK
+OK
+OK
+OK
+1: Dong 2 sua
+2: Dong 3
+CURSOR 1: Dong 2 sua
+OK
+1: Dong 1
+2: Dong 2 sua
+3: Dong 3
+CURSOR 2: Dong 2 sua
+OK
+1: Dong 1
+2: Dong 2
+3: Dong 3
+CURSOR 1: Dong 1
+OK
+1: Dong 1
+2: Dong 2 sua
+3: Dong 3
+CURSOR 2: Dong 2 sua
+OK
+ERROR Nothing to redo
+1: Dong 1
+2: Dong 2 sua
+3: Dong moi
+4: Dong 3
+OK
+OK
+OK
+OK
+OK
+ERROR Nothing to undo
+EMPTY
+EMPTY
+OK
+OK
+OK
+OK
+OK
+ERROR Nothing to redo
+1: Dong 1
+2: Dong 2 sua
+3: Dong moi
+4: Dong 3

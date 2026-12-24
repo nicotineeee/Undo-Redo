@@ -1,0 +1,25 @@
+OK
+OK
+OK
+OK
+OK
+UNDO 3 REDO 0 BYTES 156
+1: abc
+2: z
+OK
+UNDO 4 REDO 0 BYTES 208
+OK
+OK
+1: a
+2: z
+OK
+1: abc
+2: z
+OK
+OK
+UNDO 3 REDO 0 BYTES 156
+OK
+OK
+OK
+UNDO 5 REDO 0 BYTES 264
+ERROR Invalid group mode
