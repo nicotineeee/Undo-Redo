@@ -5,12 +5,12 @@ import editor.ds.LineNode;
 import editor.model.TextDocument;
     
 /*
- * Chèn một dòng mới ngay trước hoặc ngay sau dòng hiện tại (hoặc làm dòng duy nhất nếu văn bản rỗng).
- * Con trỏ sau khi chèn nằm ở dòng mới.
+- Chèn một dòng mới ngay trước hoặc ngay sau dòng hiện tại (hoặc làm dòng duy nhất nếu văn bản rỗng).
+- Con trỏ sau khi chèn nằm ở dòng mới.
  *
- * Mấu chốt O(1): nút mới được tạo MỘT LẦN và dùng lại cho mọi lần undo/redo.
- * Hai hàng xóm left/right được ghi lại lúc execute; vì undo/redo luôn theo thứ tự LIFO nên
- * lúc undo/redo hai hàng xóm này chắc chắn đang liền kề nhau đúng như lúc chèn.
+- Mấu chốt O(1): nút mới được tạo MỘT LẦN và dùng lại cho mọi lần undo/redo.
+- Hai hàng xóm left/right được ghi lại lúc execute; vì undo/redo luôn theo thứ tự LIFO nên
+- lúc undo/redo hai hàng xóm này chắc chắn đang liền kề nhau đúng như lúc chèn.
  */
 public final class InsertLineCommand implements EditCommand {
     private final TextDocument doc;
@@ -39,33 +39,34 @@ public final class InsertLineCommand implements EditCommand {
     @Override
     public void execute() {
         LineList list = doc.getLineList();
-       cursorBefore = doc.getCursorNode();
+        cursorBefore = doc.getCursorNode();
         if (cursorBefore == null) {
             // Văn bản rỗng: dòng mới nằm giữa HEAD và TAIL.
             left = list.headSentinel();
             right = list.tailSentinel();
         } else if (before) {
-            doc.getPrevNeighbor(insertedNode);   // có thể là HEAD nếu con trỏ ở dòng đầu
+            left = doc.getPrevNeighbor(cursorBefore);   // có thể là HEAD nếu con trỏ ở dòng đầu
             right = cursorBefore;
         } else {
             left = cursorBefore;
-            doc.getNextNeighbor(insertedNode);  // có thể là TAIL nếu con trỏ ở dòng cuối
+            right = doc.getNextNeighbor(cursorBefore);  // có thể là TAIL nếu con trỏ ở dòng cuối
         }
         insertedNode = new LineNode(text);
         doc.getLineList().attachBetween(insertedNode, left, right); // cùng nút, cùng vị trí cũ
-        doc.setCursorNode(insertedNode);    }
+        doc.setCursorNode(insertedNode);
+    }
 
     @Override
     public void undo() {
         doc.getLineList().detach(insertedNode);
         doc.setCursorNode(cursorBefore);
-        }
+    }
 
     @Override
     public void redo() {
         doc.getLineList().attachBetween(insertedNode, left, right); // cùng nút, cùng vị trí cũ
         doc.setCursorNode(insertedNode);    
-        }
+    }
 
     @Override
     public long estimatedBytes() {
