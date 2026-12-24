@@ -39,64 +39,121 @@ Trình soạn thảo văn bản dòng lệnh (Console/CLI) bằng Java, hỗ tr�
 
 Tổng cộng 30 file Java theo thiết kế (19 file ứng dụng, 8 file kiểm thử, 3 file benchmark):
 
-```text
-LineEditor/
-├── README.md
-├── build.bat / build.sh               # Script biên dịch
-├── run.bat / run.sh                   # Script chạy chương trình chính
-├── run_tests.bat / run_tests.sh       # Script chạy kiểm thử
-├── run_benchmark.bat / run_benchmark.sh
+undo-redo/
+├── .idea/
+│   ├── .gitignore
+│   ├── misc.xml
+│   ├── modules.xml
+│   ├── undo-redo.iml
+│   └── workspace.xml
+├── bench/
+│   └── editor/
+│       ├── ArrayStackBaseline.java
+│       ├── Benchmark.java
+│       └── SnapshotBaseline.java
+├── data/
+│   ├── samples/
+│   │   ├── sample_1000.txt
+│   │   ├── sample_100000.txt
+│   │   └── sample_small.txt
+│   └── scenarios/
+│       ├── basic_commands.expected
+│       ├── basic_commands.txt
+│       ├── grouping_commands.txt
+│       ├── grouping_commands.txt
+│       ├── history_limit_commands.txt
+│       ├── history_limit_commands.txt
+│       ├── search_replace_commands.txt
+│       ├── search_replace_commands.txt
+│       ├── undo_redo_commands.txt
+│       └── undo_redo_command.txt
+├── docs/
+│   ├── API_CONTRACT.md
+│   ├── BaoCao.docx
+│   ├── Khai_bao_AI.md
+│   ├── PHAN_CONG.md
+│   ├── QA_PREP.md
+│   └── Slide.pptx
+├── out/
+├── results/
+│   ├── benchmark_chart.png
+│   ├── benchmark.csv
+│   └── test_summary.txt
 ├── src/
 │   └── editor/
-│       ├── Main.java                  # Điểm khởi chạy
-│       ├── ds/                        # LineNode, LineList, MyStack, LinkedStack
-│       ├── model/                     # TextDocument
-│       ├── history/                   # EditCommand, InsertLineCommand, DeleteLineCommand,
-│       │                              # EditLineCommand, CompositeCommand,
-│       │                              # HistoryManager, HistoryPolicy, HistoryBudgetHelper
-│       ├── service/                   # SearchReplace, FileHandler
-│       └── ui/                        # CLI, CommandParser, EditorController
-├── test/
-│   └── editor/                        # TestUtil, ListTests, StackTests, HistoryTests,
-│                                      # EdgeCaseTests, ServiceTests, ScenarioRunner, RunAllTests
-├── bench/
-│   └── editor/                        # Benchmark, SnapshotBaseline, ArrayStackBaseline
-├── data/
-│   ├── samples/                       # sample_small.txt, sample_1000.txt, sample_100000.txt
-│   └── scenarios/                     # Kịch bản .txt và kết quả .expected
-├── results/                           # benchmark.csv, benchmark_chart.png, test_summary.txt, screenshots/
-├── docs/                              # BaoCao.docx, Slide.pptx, API_CONTRACT.md,
-│                                      # PHAN_CONG.md, QA_PREP.md, Khai_bao_AI.md
-└── out/                               # File .class sau khi biên dịch
-```
-
----
+│       ├── ds/
+│       │   ├── LineList.java
+│       │   ├── LineNode.java
+│       │   ├── LinkedStack.java
+│       │   └── MyStack.java
+│       ├── history/
+│       │   ├── CompositeCommand.java
+│       │   ├── DeleteLineCommand.java
+│       │   ├── EditCommand.java
+│       │   ├── EditLineCommand.java
+│       │   ├── HistoryBudgetHelper.java
+│       │   ├── HistoryManager.java
+│       │   └── HistoryPolicy.java
+│       ├── model/
+│       │   └── TextDocument.java
+│       ├── service/
+│       │   ├── FileHandler.java
+│       │   └── SearchReplace.java
+│       ├── ui/
+│       │   ├── CLI.java
+│       │   ├── CommandParser.java
+│       │   └── EditorController.java
+│       └── Main.java
+└── test/
+    └── editor/
+        ├── EdgeCaseTests.java
+        ├── HistoryTests.java
+        ├── ListTests.java
+        ├── RunAllTests.java
+        ├── ScenarioRunner.java
+        ├── ServiceTests.java
+        ├── StackTests.java
+        └── TestUtil.java
 
 ## 4. Hướng dẫn biên dịch và chạy
 
-### Cách nhanh (dùng script có sẵn)
-- **Windows:** chạy lần lượt `build.bat`, `run.bat`, `run_tests.bat`, `run_benchmark.bat`.
-- **Linux / macOS:** cấp quyền thực thi nếu cần (`chmod +x *.sh`), sau đó chạy `./build.sh`, `./run.sh`, `./run_tests.sh`, `./run_benchmark.sh`.
+### Biên dịch và chạy bằng `Main` (Windows - CMD)
 
-### Biên dịch và chạy thủ công trên Windows (PowerShell)
-
-```powershell
-# 1. Biên dịch mã nguồn chính
-New-Item -ItemType Directory -Force out | Out-Null
-$sources = (Get-ChildItem src -Recurse -Filter *.java).FullName
-javac -encoding UTF-8 -d out $sources
-
-# 2. Chạy ứng dụng
+```cmd
+if not exist out mkdir out
+javac -encoding UTF-8 -d out (dir /s /b src\*.java)
 java -cp out editor.Main
 ```
 
-### Biên dịch và chạy thủ công trên Linux / macOS
+### Biên dịch và chạy bằng `Main` (Windows - PowerShell)
+
+```powershell
+New-Item -ItemType Directory -Force out | Out-Null
+$sources = (Get-ChildItem src -Recurse -Filter *.java).FullName
+javac -encoding UTF-8 -d out $sources
+java -cp out editor.Main
+```
+
+### Biên dịch và chạy bằng `Main` (Linux / macOS)
 
 ```bash
 mkdir -p out
 javac -encoding UTF-8 -d out $(find src -name "*.java")
 java -cp out editor.Main
 ```
+
+### Chạy Test và Benchmark (tùy chọn)
+
+- **Chạy toàn bộ test (`editor.RunAllTests`):**
+  ```cmd
+  javac -encoding UTF-8 -d out -cp out (dir /s /b test\*.java)
+  java -cp out editor.RunAllTests
+  ```
+- **Chạy benchmark (`editor.Benchmark`):**
+  ```cmd
+  javac -encoding UTF-8 -d out -cp out (dir /s /b bench\*.java)
+  java -cp out editor.Benchmark
+  ```
 
 ---
 
