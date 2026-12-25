@@ -286,5 +286,5 @@ Benchmark đo thời gian thực bằng `System.nanoTime()` (5 lượt warm-up, 
 ## 10. Tài liệu đính kèm & Khai báo AI
 
 - Chi tiết hợp đồng hàm, phân công và câu hỏi ôn tập vấn đáp: `docs/API_CONTRACT.md`, `docs/PHAN_CONG.md`, `docs/QA_PREP.md`.
-- Báo cáo và slide trình bày: `docs/BaoCao.docx`, `docs/Slide.pptx`.
+- Báo cáo và slide trình bày: `report/Báo Cáo đồ án cuối kì.docx`, `report/Báo Cáo đồ án cuối kì.pptx`.
 - Khai báo công cụ hỗ trợ AI (nếu có) và tài liệu tham khảo: `docs/Khai_bao_AI.md`.
