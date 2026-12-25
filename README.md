@@ -1,6 +1,6 @@
 Trình soạn thảo văn bản dòng lệnh (Console/CLI) bằng Java, hỗ trợ **Undo–Redo nhiều bước** dựa trên **danh sách liên kết kép** và **hai ngăn xếp tự cài đặt**.
 
-- **Học phần:** Cấu trúc dữ liệu và giải thuật (`CTDL&GT CT6-ST7`) — HK01, năm học 2026–2027
+- **Học phần:** Cấu trúc dữ liệu và giải thuật (Lớp 08) — HK01, năm học 2026–2027
 - **Giảng viên hướng dẫn:** Lê Quang Thái
 - **Nhóm:** Nhóm 14 — Đề tài 6: *Trình soạn thảo văn bản có Undo/Redo*
 
